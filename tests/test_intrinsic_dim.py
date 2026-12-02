@@ -22,6 +22,7 @@ def _manifold(kind, m, n, seed, ambient=256):
 # --------------------------------------------------------------------------------------
 # Acceptance (as revised with the user, 2026-11-14)
 # --------------------------------------------------------------------------------------
+@pytest.mark.slow
 @pytest.mark.parametrize("kind", ["sphere", "cube"])
 def test_an_interval_contains_the_true_dimension_at_id5(kind):
     X = _manifold(kind, 5, 5000, seed=0)
@@ -30,6 +31,7 @@ def test_an_interval_contains_the_true_dimension_at_id5(kind):
     assert covered, (r.estimates, r.intervals)
 
 
+@pytest.mark.slow
 def test_bootstrap_se_matches_the_sampling_error():
     # The spread of each estimate over independent draws is the true sampling error; the
     # bootstrap standard error from one draw should match it (within a factor of 2 here; the
@@ -83,6 +85,7 @@ class TestIntervals:
         assert np.isnan(r.standard_errors["ESS"]) and r.standard_errors["TwoNN"] == 0.0
 
 
+@pytest.mark.slow
 def test_ess_is_supported():
     # New in WP 4.2: ESS is accepted and built (it needs an entry in the estimator map too).
     X = _manifold("cube", 3, 300, seed=0, ambient=10)

@@ -156,6 +156,7 @@ def _independent_columns(n, d, seed):
     return (rng.exponential(size=(n, d)) * np.linspace(0.5, 2.0, d)).astype(np.float32)
 
 
+@pytest.mark.slow
 def test_gaussian_null_is_calibrated_small():
     """Fast version of the WP 4.1 acceptance test (n = 300, 10 repetitions)."""
     cells = [(300, 32, "flat"), (300, 512, "flat"), (300, 32, "power"), (300, 512, "power")]
@@ -164,6 +165,7 @@ def test_gaussian_null_is_calibrated_small():
     assert not bad, bad
 
 
+@pytest.mark.slow
 def test_gaussian_null_is_calibrated_without_a_mean():
     """Zero-mean data (E3, WP 4.5): the null's mean must not add the sample mean's noise.
 
@@ -204,6 +206,7 @@ def test_gaussian_null_is_calibrated_full():
 # The report
 # --------------------------------------------------------------------------------------
 class TestReportCalibration:
+    @pytest.mark.slow
     def test_heavy_tails_are_flagged_as_hubness(self):
         # A multivariate t has the covariance shape of a Gaussian but many points near the
         # centre, which become hubs.
@@ -265,6 +268,7 @@ class TestReportCalibration:
         fixed = EmbedKitAnalyzer(k=7, **kw).fit(_gaussian(600, 16, "flat", 0))
         assert fixed.calibration_k == 7
 
+    @pytest.mark.slow
     def test_rows_normalised_upstream_are_inside_the_euclidean_null(self):
         # E3 (WP 4.5): unit rows against a Gaussian null with varying norms gave distance_cv
         # z down to -35 and a concentration recommendation in every cell.

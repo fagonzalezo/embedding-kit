@@ -91,6 +91,7 @@ def _cube2_in_256d(n, seed):
     return Z @ Q.T
 
 
+@pytest.mark.slow
 def test_danco_is_finite_on_a_linearly_embedded_cube():
     from embedkit.analysis.intrinsic_dim import _build_estimator
 

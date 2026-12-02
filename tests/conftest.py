@@ -1,8 +1,19 @@
 """Shared fixtures for EmbedKit tests."""
 
-import numpy as np
-import pytest
-from sklearn.datasets import make_blobs
+import os
+
+# One BLAS/OpenMP thread per test process, set before numpy or torch load their thread pools.
+# pytest-xdist (-n auto in pyproject.toml) runs one process per core; with a pool per process
+# as well, the tests' small matrices spend their time on thread contention (on a 16-thread
+# Linux machine the suite took over 9 minutes, against 1.5 with one thread per process).
+# setdefault: an explicit value in the environment wins.
+for _var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+             "VECLIB_MAXIMUM_THREADS"):
+    os.environ.setdefault(_var, "1")
+
+import numpy as np  # noqa: E402
+import pytest  # noqa: E402
+from sklearn.datasets import make_blobs  # noqa: E402
 
 
 @pytest.fixture(scope="session")

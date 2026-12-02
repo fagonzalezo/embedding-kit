@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import gc
 import os
 import warnings
 
@@ -74,13 +73,17 @@ def test_input_not_modified(metric):
 
 
 def test_fresh_arrays_of_same_shape_get_their_own_neighbours():
-    """D1: the old cache keyed on memory address returned another array's neighbours."""
+    """D1: the old cache keyed on memory address returned another array's neighbours.
+
+    B must land where A was for this to catch the bug. Freeing A by refcount alone does that
+    almost every time (49-50 of 50 iterations on macOS and Linux); a gc.collect() here made
+    it rarer on macOS (2 of 50) and cost seconds a run, so there is none.
+    """
     rng = np.random.default_rng(0)
     for _ in range(50):
         A = rng.standard_normal((300, 16)).astype(np.float32)
         knn(A, 5)
         del A
-        gc.collect()
         B = rng.standard_normal((300, 16)).astype(np.float32)
         _, idx = knn(B, 5)
         _, ref, _ = brute_force(B, 5, "euclidean")

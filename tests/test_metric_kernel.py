@@ -91,6 +91,7 @@ class TestMetric:
             EmbedKitAnalyzer(metric="cosine", calibrate=False).fit(X)
         EmbedKitAnalyzer(id_methods=["TwoNN"], calibrate=False, id_bootstrap=0).fit(X)
 
+    @pytest.mark.slow
     def test_null_data_is_inside_the_cosine_null(self):
         # Gaussian data (the null family) stays within the null under cosine: the null is
         # fitted to the rows as given and its draws are normalised like the data. As in the
