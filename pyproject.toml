@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev      = ["pytest>=8", "pytest-cov", "ruff", "mypy"]
+dev      = ["pytest>=8", "pytest-cov", "pytest-xdist>=3", "ruff", "mypy"]
 examples = ["torchvision>=0.16"]
 faiss    = ["faiss-cpu>=1.7"]
 
@@ -38,4 +38,8 @@ ignore = ["N802", "N803", "N806", "N812", "N814"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+# -n auto: one process per core (pytest-xdist); -n 0 runs in one process, e.g. for --pdb.
+addopts = "-q -n auto"
+markers = [
+    "slow: statistical or estimator checks that take seconds each; deselect with -m \"not slow\"",
+]

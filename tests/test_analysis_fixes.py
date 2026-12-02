@@ -87,6 +87,7 @@ class TestIsotropyD6:
         b = IsotropyAnalyzer(random_state=1).fit(X).participation_ratio
         assert a == b
 
+    @pytest.mark.slow
     @pytest.mark.parametrize("d", [1000, 2500])
     def test_report_has_no_anisotropy_recommendation(self, d):
         from embedkit.analysis.report import EmbedKitAnalyzer
@@ -307,6 +308,7 @@ class TestIntrinsicDimensionD14:
         # digits has no exact duplicates; copy 30 rows to create them.
         return np.vstack([digits, digits[:30]])
 
+    @pytest.mark.slow
     def test_same_random_state_gives_identical_finite_estimates(self, digits):
         # Regression: the estimators used to run in a ThreadPoolExecutor, and TwoNN returned
         # 8.89, 8.87, 8.76, ... (and sometimes NaN) for the same input and seed.
@@ -356,6 +358,7 @@ class TestIntrinsicDimensionD14:
         assert b.n_duplicates_removed == 100
         assert b.estimates == a.estimates
 
+    @pytest.mark.slow
     def test_analyzer_reports_are_reproducible_on_digits(self, digits):
         from embedkit.analysis.report import EmbedKitAnalyzer
 
